@@ -1,8 +1,9 @@
+using System;
 using UnityEngine;
 
 public class Inputer : MonoBehaviour
 {
-    [SerializeField] private MoverToPoints _moverToPoints;
+    public event Action OnClick;
 
     private void Update()
     {
@@ -12,6 +13,6 @@ public class Inputer : MonoBehaviour
     private void PressKey()
     {
         if (Input.GetKey(KeyCode.Space))
-            _moverToPoints.Move();
+            OnClick?.Invoke();
     }
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class MoverToPoints : MonoBehaviour
 {
+    [SerializeField] private Inputer _inputer;
     [SerializeField] private Rigidbody _prefab;
     [SerializeField] private Transform _pointA;
     [SerializeField] private Transform _pointB;
@@ -13,6 +14,16 @@ public class MoverToPoints : MonoBehaviour
     {
         _prefab.transform.position = _pointA.position;
         _currentTarget = _pointB;
+    }
+
+    private void OnEnable()
+    {
+        _inputer.OnClick += Move;
+    }
+
+    private void OnDisable()
+    {
+        _inputer.OnClick -= Move;
     }
 
     public void Move()

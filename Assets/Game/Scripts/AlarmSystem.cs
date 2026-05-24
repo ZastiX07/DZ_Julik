@@ -1,8 +1,9 @@
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 public class AlarmSystem : MonoBehaviour
 {
+    [SerializeField] private AlarmTrigger _alarmTrigger;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private AudioClip _alarmClip;
     [SerializeField] private float _fadeSpeed = 0.5f;
@@ -10,6 +11,8 @@ public class AlarmSystem : MonoBehaviour
     private float _currentVolume = 0f;
     private float _targetVolume = 0f;
     private bool _isScammerInside = false;
+
+    private Coroutine _fadeCoroutine;
 
     private void Awake()
     {
@@ -19,27 +22,40 @@ public class AlarmSystem : MonoBehaviour
         _audioSource.Play();
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        if (_isScammerInside == true)
-            _targetVolume= 1f;
-        else
-            _targetVolume = 0f;
-
-        _currentVolume = Mathf.MoveTowards(_currentVolume, _targetVolume, _fadeSpeed * Time.deltaTime);
-
-        _audioSource.volume = _currentVolume;
+        _alarmTrigger.OnScammerInside += ChangeVolume;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnDisable()
     {
-        if (other.transform.TryGetComponent(out Scammer scammer))
-            _isScammerInside = true;
+        _alarmTrigger.OnScammerInside -= ChangeVolume;
     }
 
-    private void OnTriggerExit(Collider other)
+    private void ChangeVolume(bool isScammerInside)
     {
-        if (other.transform.TryGetComponent(out Scammer scammer))
-            _isScammerInside = false;
+        if (_fadeCoroutine != null)
+            StopCoroutine(_fadeCoroutine);
+
+        float targetVolume = isScammerInside ? 1f : 0f;
+        _fadeCoroutine = StartCoroutine(FadeVolume(targetVolume));
+    }
+
+    private IEnumerator FadeVolume(float targetVolume)
+    {
+        float startVolume = _audioSource.volume;
+        float time = 0f;
+
+        while (time < 1f)
+        {
+            time += Time.deltaTime * _fadeSpeed;
+
+            _audioSource.volume = Mathf.Lerp(startVolume, targetVolume, time);
+
+            yield return null;
+        }
+
+        _audioSource.volume = targetVolume;
+        _fadeCoroutine = null;
     }
 }

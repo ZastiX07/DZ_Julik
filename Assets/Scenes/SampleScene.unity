@@ -541,6 +541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea48a9c066c620c43866f18beb30e2bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoverToPoints
+  _inputer: {fileID: 2118787706}
   _prefab: {fileID: 1281020627}
   _pointA: {fileID: 1995937249}
   _pointB: {fileID: 837168849}
@@ -895,9 +896,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c5e96e9ed7f9f148907e623b7fa611f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlarmSystem
+  _alarmTrigger: {fileID: 1344695856}
   _audioSource: {fileID: 274396351}
   _alarmClip: {fileID: 8300000, guid: a05d2fe2820f78a49ad936219c6fab0e, type: 3}
   _fadeSpeed: 0.5
+--- !u!114 &1344695856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344695850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a934ed96bf210498f8c119a2d672c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlarmTrigger
 --- !u!1 &1995937245
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,7 +1053,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390d817f6edf58f44b5f3c25440e5dce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inputer
-  _moverToPoints: {fileID: 429307891}
 --- !u!4 &2118787707
 Transform:
   m_ObjectHideFlags: 0
@@ -1259,6 +1272,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 333888714479045462, guid: 59bc6a3c4cf64b64d9ff7c54532f2eba, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1344695851}
+    - targetCorrespondingSourceObject: {fileID: 333888714479045462, guid: 59bc6a3c4cf64b64d9ff7c54532f2eba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1344695856}
   m_SourcePrefab: {fileID: 100100000, guid: 59bc6a3c4cf64b64d9ff7c54532f2eba, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
